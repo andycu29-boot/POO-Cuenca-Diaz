@@ -1,27 +1,18 @@
-
 package poo.proyecto.Cuenca.Diaz;
 
 public class Producto {
 
-    // 1. ATRIBUTOS PRIVADOS
-
-    // ENCAPSULAMIENTO:
-    // Los atributos son privados para proteger
-    // la informacion y evitar modificaciones directas.
+    // Atributos privados para proteger los datos del producto
     private int codigo;
     private String nombre;
     private String categoria;
     private double precio;
     private int stock;
-
-    // Fecha de caducidad del producto.
     private int dia;
     private int mes;
     private int anio;
 
-    // CONSTRUCTOR
-    // Inicializa un producto con sus datos.
-    // Antes de asignarlos comprueba que sean validos.
+    // Constructor que inicializa el producto comprobando todas las reglas de negocio
     public Producto(int codigo, String nombre, String categoria,
                     double precio, int stock,
                     int dia, int mes, int anio) {
@@ -56,7 +47,7 @@ public class Producto {
                 "La fecha de caducidad no es valida."
             );
         }
-        // this identifica los atributos del objeto.
+
         this.codigo = codigo;
         this.nombre = nombre;
         this.categoria = categoria;
@@ -66,17 +57,14 @@ public class Producto {
         this.mes = mes;
         this.anio = anio;
     }
-    // VALIDAR FECHA
-    // Comprueba que la fecha exista en el calendario.
-    // Es private porque solo se utiliza dentro de esta clase.
-    private boolean fechaValida(int dia, int mes, int anio) {
 
+    // Metodo privado que verifica si el dia, mes y anio forman una fecha real del calendario
+    private boolean fechaValida(int dia, int mes, int anio) {
         if (anio < 1 || mes < 1 || mes > 12 || dia < 1) {
             return false;
         }
         int diasMes;
         if (mes == 2) {
-            // Comprueba si el año es bisiesto.
             boolean bisiesto =
                 (anio % 4 == 0 && anio % 100 != 0)
                 || (anio % 400 == 0);
@@ -89,57 +77,57 @@ public class Producto {
         }
         return dia <= diasMes;
     }
-    //  METODOS GETTERS
-    // ENCAPSULAMIENTO:
-    // Permiten consultar los atributos privados
-    // sin entregar acceso directo para modificarlos.
+
+    // Metodos getters para consultar de forma segura los atributos privados
     public int getCodigo() {
         return codigo;
     }
+
     public String getNombre() {
         return nombre;
     }
+
     public String getCategoria() {
         return categoria;
     }
+
     public double getPrecio() {
         return precio;
     }
+
     public int getStock() {
         return stock;
     }
+
     public int getDia() {
         return dia;
     }
+
     public int getMes() {
         return mes;
     }
+
     public int getAnio() {
         return anio;
     }
-    //  METODOS SETTERS
-    // ENCAPSULAMIENTO:
-    // Permiten modificar los atributos privados,
-    // pero verifican primero las reglas de negocio.
-    // Devuelven true si el cambio se realiza
-    // y false si el valor no es valido.
 
+    // Metodos setters que modifican los atributos solo si cumplen las reglas de negocio
     public boolean setNombre(String nombre) {
-
         if (nombre == null || nombre.trim().isEmpty()) {
             return false;
         }
         this.nombre = nombre;
         return true;
     }
-    public boolean setCategoria(String categoria) {
 
+    public boolean setCategoria(String categoria) {
         if (categoria == null || categoria.trim().isEmpty()) {
             return false;
         }
         this.categoria = categoria;
         return true;
     }
+
     public boolean setPrecio(double precio) {
         if (precio < 0) {
             return false;
@@ -148,9 +136,18 @@ public class Producto {
         return true;
     }
 
-    // CONTROL DEL STOCK
-    // Permite vender productos si existe suficiente stock.
-    // No permite cantidades negativas ni cero.
+    // Actualiza la fecha de caducidad validando que sea una fecha correcta
+    public boolean setFechaCaducidad(int dia, int mes, int anio) {
+        if (!fechaValida(dia, mes, anio)) {
+            return false;
+        }
+        this.dia = dia;
+        this.mes = mes;
+        this.anio = anio;
+        return true;
+    }
+
+    // Reduce el stock cuando se realiza una venta valida
     public boolean vender(int cantidad) {
         if (cantidad <= 0 || cantidad > stock) {
             return false;
@@ -158,9 +155,9 @@ public class Producto {
         stock = stock - cantidad;
         return true;
     }
-    // Permite aumentar el stock del producto.
-    public boolean reponer(int cantidad) {
 
+    // Aumenta el stock cuando ingresan nuevas unidades evitando desbordamiento
+    public boolean reponer(int cantidad) {
         if (cantidad <= 0 ||
             cantidad > Integer.MAX_VALUE - stock) {
             return false;
@@ -168,10 +165,8 @@ public class Producto {
         stock = stock + cantidad;
         return true;
     }
-    // METODO TOSTRING
 
-    // Devuelve los datos del producto en forma de texto.
-    // Facilita mostrar la informacion en consola.
+    // Devuelve toda la informacion del producto formateada en texto para mostrar en consola
     @Override
     public String toString() {
         return "Codigo: " + codigo
